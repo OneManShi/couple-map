@@ -14,7 +14,7 @@
 </template>
 
 <script setup>
-import { ref, watch } from 'vue'
+import { ref, watch, onUnmounted } from 'vue'
 
 const props = defineProps({
   existingPhotos: { type: Array, default: () => [] }
@@ -46,6 +46,10 @@ function remove (i) {
 }
 
 defineExpose({ items })
+
+onUnmounted(() => {
+  items.value.filter(i => i.preview).forEach(i => URL.revokeObjectURL(i.preview))
+})
 </script>
 
 <style scoped>

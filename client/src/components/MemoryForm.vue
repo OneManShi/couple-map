@@ -69,13 +69,14 @@ async function save () {
       await api.post('/photos', fd, { headers: { 'Content-Type': 'multipart/form-data' } })
     }
 
+    emit('saved')
+
+    // Fire-and-forget: delete removed photos without blocking the success path
     if (props.memory?.photos) {
       const currentIds = new Set(items.filter(i => i.id).map(i => i.id))
       const removed = props.memory.photos.filter(p => !currentIds.has(p.id))
-      for (const p of removed) await api.delete(`/photos/${p.id}`)
+      removed.forEach(p => api.delete(`/photos/${p.id}`).catch(() => {}))
     }
-
-    emit('saved')
   } catch (err) {
     console.error('Save failed:', err)
     alert('保存失败，请重试')

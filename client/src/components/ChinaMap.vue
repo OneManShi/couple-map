@@ -22,6 +22,7 @@ onMounted(async () => {
     return
   }
   chart = echarts.init(chartEl.value)
+  chart.on('click', params => emit('province-click', params.name))
   renderMap()
   window.addEventListener('resize', resize)
 })
@@ -58,7 +59,6 @@ function renderMap () {
     }],
     visualMap: { show: false }
   })
-  chart.on('click', params => emit('province-click', params.name))
 }
 
 function resize () { chart?.resize() }

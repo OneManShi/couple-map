@@ -13,6 +13,7 @@
 
       <div class="content-area">
         <ProvinceMap
+          v-if="provinceName"
           :province-name="provinceName"
           :cities="cities"
           @city-click="openCity"

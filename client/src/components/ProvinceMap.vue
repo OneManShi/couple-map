@@ -23,6 +23,9 @@ onMounted(async () => {
     return
   }
   chart = echarts.init(chartEl.value)
+  chart.on('click', params => {
+    if (params.componentType === 'series') emit('city-click', params.name)
+  })
   renderMap()
   window.addEventListener('resize', resize)
 })
@@ -73,9 +76,6 @@ function renderMap () {
     }] : []
   })
 
-  chart.on('click', params => {
-    if (params.componentType === 'series') emit('city-click', params.name)
-  })
 }
 
 function resize () { chart?.resize() }
