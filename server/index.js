@@ -24,7 +24,7 @@ app.use('/api/config', require('./routes/config'))
 // 生产环境：服务 Vue 构建产物
 if (process.env.NODE_ENV === 'production') {
   app.use(express.static(path.join(__dirname, 'public')))
-  app.get('*', (req, res) => {
+  app.get('*path', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'index.html'))
   })
 }
