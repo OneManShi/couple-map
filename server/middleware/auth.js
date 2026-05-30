@@ -2,6 +2,10 @@ const jwt = require('jsonwebtoken')
 
 const SECRET = process.env.JWT_SECRET || 'couple-map-secret-change-in-prod'
 
+if (process.env.NODE_ENV === 'production' && !process.env.JWT_SECRET) {
+  console.warn('WARNING: JWT_SECRET not set. Using default secret — set JWT_SECRET env var!')
+}
+
 function authMiddleware (req, res, next) {
   const header = req.headers.authorization
   if (!header || !header.startsWith('Bearer ')) {
@@ -20,4 +24,4 @@ function signToken () {
   return jwt.sign({ role: 'user' }, SECRET, { expiresIn: '30d' })
 }
 
-module.exports = { authMiddleware, signToken, SECRET }
+module.exports = { authMiddleware, signToken }

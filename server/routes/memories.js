@@ -1,4 +1,6 @@
 const router = require('express').Router()
+const fs = require('fs')
+const path = require('path')
 const db = require('../db')
 const { authMiddleware } = require('../middleware/auth')
 
@@ -40,8 +42,6 @@ router.delete('/:id', (req, res) => {
 
   // 先获取关联照片文件名，删除文件
   const photos = db.prepare('SELECT filename FROM photos WHERE memory_id = ?').all(memory.id)
-  const fs = require('fs')
-  const path = require('path')
   for (const p of photos) {
     const fp = path.join(__dirname, '..', 'uploads', p.filename)
     fs.unlink(fp, () => {})

@@ -12,6 +12,9 @@ router.post('/init', (req, res) => {
   if (!password || !anniversary_date) {
     return res.status(400).json({ error: 'password and anniversary_date required' })
   }
+  if (isNaN(Date.parse(anniversary_date))) {
+    return res.status(400).json({ error: 'anniversary_date must be a valid date (YYYY-MM-DD)' })
+  }
   const hash = bcrypt.hashSync(String(password), 10)
   db.prepare(
     'INSERT INTO config (id, password_hash, anniversary_date, person1_name, person2_name) VALUES (1, ?, ?, ?, ?)'
