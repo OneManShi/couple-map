@@ -1,0 +1,5 @@
+node_modules/
+client/dist/
+server/uploads/
+server/db/data.db
+.env
