@@ -1,5 +1,6 @@
 node_modules/
 client/dist/
+server/public/
 server/uploads/
 server/db/data.db
-.env
+.env*
